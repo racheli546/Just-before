@@ -1,0 +1,5 @@
+          {
+      path: 'view/:id',
+      loadComponent: () => import('./features/hierarchy/hierarchy-level-definition-form/hierarchy-level-definition-form.component').then(m => m.HierarchyLevelDefinitionFormComponent),
+      data: { permission: { entity: 'HierarchyLevelDefinitions', action: 'View' } }
+    },

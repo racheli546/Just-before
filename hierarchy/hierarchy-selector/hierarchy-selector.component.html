@@ -1,0 +1,33 @@
+<!-- Loader while loading hierarchy levels -->
+<div *ngIf="isLoading" class="text-gray-500 text-sm px-2 py-4 text-center">
+  ⏳ {{ 'common.loading' | transloco }}
+</div>
+
+<!-- Form rendering -->
+<div *ngIf="!isLoading && form && hierarchyLevels.length > 0" [formGroup]="form" class="grid gap-4" [ngClass]="{
+       'grid-cols-1': hierarchyLevels.length === 1,
+       'sm:grid-cols-2': hierarchyLevels.length >= 2,
+     }">
+
+  <ng-container *ngFor="let level of hierarchyLevels">
+    <div class="col-span-1">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label class="text-sm">{{ level.displayName }}</mat-label>
+        <input matInput type="text" [formControlName]="'level_' + level.levelDefinitionId" [matAutocomplete]="auto" [readonly]="disabled"
+          [attr.aria-label]="level.displayName" />
+
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+          <mat-option *ngFor="let value of filteredOptions['level_' + level.levelDefinitionId]" [value]="value">
+            {{ value.name }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+  </ng-container>
+</div>
+
+
+<!-- Existing Assignments Loading -->
+<div *ngIf="isLoadingAssignments && !isLoading" class="text-gray-500 text-sm text-center py-2">
+  🔄 {{ 'common.loadingAssignments' | transloco }}
+</div>

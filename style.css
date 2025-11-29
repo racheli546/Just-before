@@ -1,0 +1,54 @@
+body {
+    direction: rtl;
+    text-align: center;
+    background-image: url(./רקע.jpg);
+    background-position: 100% 100%;
+    /* מרכז התמונה */
+    background-position: bottom left;
+    /* פינה שמאלית עליונה */
+    background-size: cover;
+    font-family: heebo;
+}
+h2{
+    display: inline;
+    font-size: 200px;
+    font-weight: 300;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-shadow:
+    -2px -2px 0 rgb(90, 0, 0),
+    2px -2px 0 rgb(216, 23, 23),
+    -1px 1px 0 rgb(164, 31, 31),
+    1px 1px 0 rgb(229, 26, 26);
+}
+#countdown{
+    font-size: 150px;
+    text-shadow:
+    -0px -0px 0 rgb(90, 0, 0),
+    1px -1px 0 rgb(216, 23, 23),
+    -1px 1px 0 rgb(164, 31, 31),
+    1px 1px 0 rgb(229, 26, 26);
+}
+h3{
+    font-size: 50px;
+    font-weight: 300;
+    /* color: red; */
+    display: inline;
+}
+h1{
+    display: inline;
+    margin: 90px;
+    font-weight: 400;
+    font-size: 50px;
+    /* margin-right: 50%; */
+}
+#word{
+    /* padding-bottom: 3.8%; */
+}
+#and{
+    font-size: 100px;
+    text-shadow:
+    -0px -0px 0 rgb(90, 0, 0),
+    0px 0px 0 rgb(216, 23, 23),
+    -0px 0px 0 rgb(164, 31, 31),
+    1px 1px 0 rgb(229, 26, 26);
+}

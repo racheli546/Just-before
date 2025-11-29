@@ -1,0 +1,30 @@
+<div class="min-h-[calc(100vh-100px)] h-full">
+    <div class="max-w-3xl mx-auto mt-8 p-4 bg-white rounded-xl shadow space-y-4">
+        <app-list-header icon="account_tree" headerTitle="hierarchy.listTitle" backRoute="/home"
+            [addItemRoute]="canCreate? '/hierarchy/create': ''" addItemLabel="hierarchy.create"></app-list-header>
+
+        <div *ngIf="isLoading" class="text-blue-500">🔄 {{ 'hierarchy.loading' | transloco }}</div>
+        <div *ngIf="isError" class="text-red-500">⚠ {{ 'hierarchy.error.fetch' | transloco }}</div>
+        <div *ngIf="!isLoading && levels.length === 0" class="text-gray-500">
+            {{ 'hierarchy.empty' | transloco }}
+        </div>
+
+        <div *ngFor="let level of levels" (click)="goToEdit(level.id)"
+            class="border rounded-xl p-3 shadow-sm cursor-pointer hover:bg-gray-50 transition-colors">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-sm font-bold text-gray-700">{{ level.displayName }}</div>
+                    <div class="text-xs text-gray-500">
+                        {{ 'hierarchy.level' | transloco }}: {{ level.levelIndex }}
+                    </div>
+                </div>
+                <div>
+                    <span class="text-xs px-2 py-1 rounded-full"
+                        [ngClass]="level.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'">
+                        {{ level.isActive ? ('hierarchy.active' | transloco) : ('hierarchy.inactive' | transloco) }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

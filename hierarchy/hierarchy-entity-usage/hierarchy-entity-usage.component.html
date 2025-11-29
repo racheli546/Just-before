@@ -1,0 +1,23 @@
+<div *ngIf="isLoading" class="text-center text-blue-500">🔄 טוען...</div>
+
+<div *ngIf="!isLoading" class="space-y-4">
+    <div *ngFor="let entity of entities" class="flex items-center justify-between border p-3 rounded-xl shadow-sm">
+        <div class="flex items-center gap-3">
+            <mat-icon *ngIf="entity.icon">{{ entity.icon }}</mat-icon>
+            <span class="text-sm font-medium text-gray-700">{{ entity.displayName }}</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <mat-slide-toggle [disabled]="isViewMode" [checked]="!!getRuleForEntity(entity.id)" (change)="toggleUsage(entity)">
+                בשימוש
+            </mat-slide-toggle>
+
+            <ng-container *ngIf="getRuleForEntity(entity.id)">
+                <mat-checkbox [disabled]="isViewMode" [ngModel]="getRuleForEntity(entity.id)?.isRequired"
+                    (ngModelChange)="updateRule(getRuleForEntity(entity.id)!, 'isRequired', $event)">
+                    חובה
+                </mat-checkbox>
+            </ng-container>
+        </div>
+    </div>
+</div>

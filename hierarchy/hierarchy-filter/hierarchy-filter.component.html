@@ -1,0 +1,15 @@
+<div *ngIf="hierarchyLevels.length > 0" [formGroup]="form" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+    <ng-container *ngFor="let level of hierarchyLevels">
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ level.displayName }}</mat-label>
+            <input matInput [formControlName]="getControlName(level.levelDefinitionId)" type="text"
+                [matAutocomplete]="auto" [attr.aria-label]="level.displayName" />
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let option of filteredOptions[getControlName(level.levelDefinitionId)]"
+                    [value]="option">
+                    {{ option.name }}
+                </mat-option>
+            </mat-autocomplete>
+        </mat-form-field>
+    </ng-container>
+</div>

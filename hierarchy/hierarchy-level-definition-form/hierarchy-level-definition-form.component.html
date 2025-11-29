@@ -1,0 +1,80 @@
+<div class="min-h-[calc(100vh-100px)] h-full">
+  <div class="max-w-xl mx-auto mt-8 p-6 bg-white shadow rounded-2xl space-y-6">
+    <mat-accordion class="space-y-4">
+
+      <app-list-header icon="account_tree" backRoute="/hierarchy"
+        [headerTitle]="isEditMode ? 'hierarchy.editTitle' : 'hierarchy.createTitle'">
+      </app-list-header>
+
+      <div *ngIf="fullPath"
+        class="inline-flex items-center gap-2 text-xs cursor-pointer text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">
+        <mat-icon fontSize="small">schema</mat-icon>
+        {{ fullPath }}
+      </div>
+
+      <!-- 🧩 פרטי היררכיה -->
+      <mat-expansion-panel expanded>
+
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ form.get('displayName')?.value || ('hierarchy.details' | transloco) }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <!-- הטופס הקיים לפרטי היררכיה -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+          <!-- 📝 שם -->
+          <div class="space-y-1">
+            <label class="block text-sm font-medium text-gray-600">{{ 'hierarchy.displayName' | transloco
+              }}</label>
+            <input formControlName="displayName" class="w-full text-sm rounded-xl border px-4 py-2" />
+          </div>
+
+          <!-- 🔢 מיקום -->
+          <div class="space-y-1">
+            <label class="block text-sm font-medium text-gray-600">{{ 'hierarchy.levelIndex' | transloco
+              }}</label>
+            <input type="number" formControlName="levelIndex" class="w-full text-sm rounded-xl border px-4 py-2" />
+          </div>
+
+          <!-- ✅ פעיל -->
+          <div class="flex items-center gap-2">
+            <input id="isActive" type="checkbox" formControlName="isActive"
+              class="rounded border-gray-300 text-blue-600" />
+            <label for="isActive" class="text-sm text-gray-700 cursor-pointer">{{ 'hierarchy.isActive' |
+              transloco
+              }}</label>
+          </div>
+
+          <div class="mt-6 text-end">
+            <ng-container>
+              <app-save-button [disabled]="form.invalid || isSaving" [isSaving]="isSaving"
+                [label]="isEditMode ? 'common.update' : 'common.create'" [isShowIcon]="false">
+              </app-save-button>
+            </ng-container>
+          </div>
+        </form>
+      </mat-expansion-panel>
+
+      <!-- 🔢 ערכים -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ 'hierarchy.values.title' | transloco }}</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <app-hierarchy-values [levelId]="levelId" ></app-hierarchy-values>
+      </mat-expansion-panel>
+
+      <!-- 📺 הגדרת מסכים -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ 'hierarchy.entities.title' | transloco }}</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <app-hierarchy-entity-usage [levelId]="levelId" ></app-hierarchy-entity-usage>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+
+  </div>
+</div>

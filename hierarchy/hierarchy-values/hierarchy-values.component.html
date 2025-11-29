@@ -1,0 +1,49 @@
+<div class="space-y-4">
+    <!-- טופס הוספה -->
+    <form (ngSubmit)="addValue()" [formGroup]="form" class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+
+        <!-- שדה טקסט -->
+        <input formControlName="value" placeholder="{{ 'hierarchy.newValue' | transloco }}"
+            [class.sm:col-span-2]="!upperLevelValues || upperLevelValues.length === 0" class="px-3 py-2 border rounded-xl text-sm w-full" />
+
+        <!-- בחירת ערך על -->
+        <select *ngIf="upperLevelValues && upperLevelValues.length > 0" formControlName="parentValueId"
+            class="px-3 py-2 border rounded-xl text-sm w-full">
+            <option [ngValue]="null">{{ 'hierarchy.noParent' | transloco }}</option>
+            <option *ngFor="let parent of upperLevelValues" [value]="parent.id">
+                {{ parent.name }}
+            </option>
+        </select>
+
+        <!-- כפתור הוספה -->
+        <button type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm shadow w-full"
+            [disabled]="form.invalid || isSaving">
+            {{ 'common.add' | transloco }}
+        </button>
+    </form>
+
+
+    <!-- רשימת ערכים -->
+    <div *ngIf="isLoading" class="text-blue-500 text-sm">🔄 {{ 'common.loading' | transloco }}</div>
+
+    <!-- הצגת ערכים לפי קבוצות -->
+    <div *ngFor="let group of getGroupedValues()" class="space-y-2 border border-gray-200 rounded-xl p-4">
+        <h3 class="text-sm font-semibold text-gray-700 border-b pb-1 mb-2">
+            ⬆ {{ group.parentName }}
+        </h3>
+
+        <div *ngFor="let value of group.items"
+            class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border px-3 py-2 rounded-xl">
+            <div class="flex-1">
+                <input [value]="value.name" (change)="updateValue(value, $event)"
+                    class="text-sm border-none outline-none w-full" />
+            </div>
+            <button (click)="deleteValue(value.id)" type="button" class="text-red-500 hover:text-red-700">
+                <mat-icon fontSize="small">delete</mat-icon>
+            </button>
+        </div>
+    </div>
+
+
+</div>

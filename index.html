@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>שעון ספירה לאחור</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+    
+    </br></br></br>
+    <div class="container">
+    
+        <h1>הכנס שמות תאריך ושעה המון מזל טוב</h1>
+    <form action="result.html" method="get" style="padding-bottom: 35%;">
+        <label for="name1" style="font-size: 25px;">שם 1:</label>
+        <input type="text" id="name1" name="name1" required>
+        <label for="name2" style="font-size: 25px;">שם 2:</label>
+        <input type="text" id="name2" name="name2" required>
+        <label for="countdownDate">תאריך ושעה ספירה לאחור:</label>
+        <input type="datetime-local" id="countdownDate" name="countdownDate" required>
+        <button type="submit">התחל ספירה</button>
+    </form>
+</div>
+    <script src="script.js"></script>
+    <!DOCTYPE html>
+
+    <style>
+        body {
+            font-family: heebo;
+            background-image: url(./רקע.jpg);
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* מסתיר את גלילת המסך */
+        }
+
+        .container {
+            /* background-color: rgba(255, 255, 255, 0.8); */
+            /* רקע לבן שקוף מעל התמונה */
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 50px;
+            padding-top: 115px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        label {
+            font-size: 1.5rem;
+            /* margin-bottom: 0.5rem; */
+        }
+
+        input {
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+
+</body>
+
+</html>
